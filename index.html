@@ -668,7 +668,7 @@ img{display:block;max-width:100%}
     if (!name || btn.disabled) return;
     btn.disabled = true; msg.textContent = 'Đang gửi…';
     init().then(function(x){
-      return x.F.addDoc(x.F.collection(x.db, COL), {name: name, attend: att, count: att === 'co' ? Math.min(20, Math.max(1, +$('#rCount').value || 1)) : 0, invitedAs: guest, createdAt: x.F.serverTimestamp()});
+      return x.F.addDoc(x.F.collection(x.db, COL), {name: name, guestName: name, attend: att, count: att === 'co' ? Math.min(20, Math.max(1, +$('#rCount').value || 1)) : 0, invitedAs: guest, createdAt: x.F.serverTimestamp()});
     }).then(function(){ msg.textContent = 'Cảm ơn bạn, gia đình đã nhận được xác nhận ♡'; })
       .catch(function(){ msg.textContent = 'Chưa gửi được, bạn thử lại nhé.'; })
       .then(function(){ btn.disabled = false; });
